@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALT.90 — Rock Alternativo / Alternative Rock, 1990–1999</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eae7e0;
+    --bg-deep:#dedad2;
+    --ink:#141210;
+    --paper:#f6f4ef;
+    --red:#e6472a;
+    --red-deep:#a5301b;
+    --line: rgba(20,18,16,0.14);
+    --grunge:#e6472a;
+    --britpop:#3266d6;
+    --indie:#d1962c;
+    --es:#2f9e63;
+    --display: 'Anton', sans-serif;
+    --body: 'Space Grotesk', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    overflow-x:hidden;
+    cursor:none;
+  }
+  body.no-fine-pointer{cursor:auto;}
+  ::selection{background:var(--red); color:var(--paper);}
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block; max-width:100%;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- custom vinyl cursor ---------- */
+  #vinylCursor{
+    position:fixed; top:0; left:0; width:44px; height:44px;
+    pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+    will-change:transform;
+    display:none;
+  }
+  body:not(.no-fine-pointer) #vinylCursor{display:block;}
+  #vinylCursor .disc{
+    width:100%; height:100%; border-radius:50%;
+    background:
+      repeating-radial-gradient(circle at center, #0d0c0b 0px, #0d0c0b 2px, #201d1a 3px, #201d1a 4px);
+    box-shadow:0 0 0 1px rgba(255,255,255,0.15), 0 6px 16px rgba(0,0,0,0.35);
+    animation:spinDisc 2.4s linear infinite;
+    position:relative;
+  }
+  #vinylCursor .label{
+    position:absolute; top:50%; left:50%; width:16px; height:16px;
+    transform:translate(-50%,-50%);
+    background:var(--red); border-radius:50%;
+    box-shadow:0 0 0 1.5px rgba(246,244,239,0.85);
+  }
+  #vinylCursor .label::after{
+    content:''; position:absolute; top:50%; left:50%; width:3px; height:3px;
+    background:var(--paper); border-radius:50%; transform:translate(-50%,-50%);
+  }
+  @keyframes spinDisc{ to{ transform:rotate(360deg); } }
+  #vinylCursor.hovering{ transform:translate(-50%,-50%) scale(1.5); }
+  #vinylCursor .tonearm{
+    position:absolute; top:-6px; right:-4px; width:3px; height:16px;
+    background:var(--paper); border-radius:2px; transform-origin:top center;
+    transform:rotate(28deg); opacity:0; transition:opacity .2s ease;
+  }
+  #vinylCursor.hovering .tonearm{opacity:1;}
+
+  @media (prefers-reduced-motion: reduce){
+    #vinylCursor .disc{animation:none;}
+  }
+
+  /* ---------- shared bits ---------- */
+  .eyebrow{
+    font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--red-deep); display:inline-flex; align-items:center; gap:8px;
+  }
+  .stripes{display:inline-flex; gap:3px;}
+  .stripes span{width:10px; height:2px; background:currentColor; transform:skewX(-20deg);}
+  .btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    border:1px solid var(--ink); padding:13px 26px; border-radius:999px;
+    display:inline-block; background:transparent; cursor:none;
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .btn:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+  .btn.solid{background:var(--ink); color:var(--paper);}
+  .btn.solid:hover{background:var(--red-deep); border-color:var(--red-deep);}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:500;
+    background:rgba(234,231,224,0.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--display); font-size:20px; letter-spacing:.02em;}
+  .logo .mark{width:22px; height:22px; position:relative;}
+  .logo .mark span{position:absolute; width:100%; height:3px; background:var(--red); transform:skewX(-24deg);}
+  .logo .mark span:nth-child(1){top:2px;}
+  .logo .mark span:nth-child(2){top:9px;}
+  .logo .mark span:nth-child(3){top:16px;}
+  .navlinks{display:flex; gap:28px; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;}
+  .navlinks a{opacity:.7; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .navright{display:flex; align-items:center; gap:16px;}
+  #langToggle{
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em; border:1px solid var(--ink);
+    border-radius:999px; padding:8px 14px; background:transparent; cursor:none;
+  }
+  #langToggle b{color:var(--red-deep);}
+  .burger{display:none; flex-direction:column; gap:4px; cursor:none; background:none; border:none;}
+  .burger span{width:22px; height:2px; background:var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    margin:20px auto 0; max-width:1180px; padding:0 32px;
+  }
+  .hero-panel{
+    position:relative; border-radius:6px; overflow:hidden;
+    background:linear-gradient(155deg,#1c1a17, #302a24 55%, #1c1a17);
+    min-height:560px; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:34px 34px 40px;
+    isolation:isolate;
+  }
+  .hero-panel::before{
+    content:''; position:absolute; inset:0; z-index:0; opacity:.5;
+    background-image:
+      radial-gradient(circle at 78% 30%, rgba(230,71,42,0.35), transparent 55%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px);
+  }
+  .hero-grooves{
+    position:absolute; right:-90px; top:50%; transform:translateY(-50%);
+    width:520px; height:520px; border-radius:50%; z-index:0;
+    background:
+      repeating-radial-gradient(circle at center, transparent 0 10px, rgba(255,255,255,0.05) 10px 11px);
+    opacity:.7;
+  }
+  .hero-top{
+    position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-start;
+    color:#efece5;
+  }
+  .hero-title{
+    position:relative; z-index:2; font-family:var(--display); color:#efece5;
+    font-size:clamp(58px, 13vw, 148px); line-height:.86; letter-spacing:-.01em;
+    text-transform:uppercase; margin-top:20px;
+  }
+  .hero-title .out{ -webkit-text-stroke:1.5px #efece5; color:transparent; }
+  .hero-sub{
+    position:relative; z-index:2; max-width:420px; color:rgba(239,236,229,0.72);
+    font-size:14px; line-height:1.55; margin-top:18px;
+  }
+  .hero-bottom{
+    position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end;
+    margin-top:26px; gap:24px; flex-wrap:wrap;
+  }
+  .hero-stat{color:#efece5;}
+  .hero-stat .num{font-family:var(--display); font-size:44px; color:var(--red); line-height:1;}
+  .hero-stat .lbl{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; margin-top:4px;}
+
+  .hero-strip{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 0; border-bottom:1px solid var(--line); margin-top:26px; gap:16px; flex-wrap:wrap;
+  }
+  .hero-strip .tags{display:flex; gap:26px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#6b665d;}
+
+  /* ---------- statement ---------- */
+  .statement{
+    padding:90px 0 70px; border-bottom:1px solid var(--line);
+  }
+  .statement .grid{display:grid; grid-template-columns:200px 1fr; gap:40px; align-items:start;}
+  .statement h2{
+    font-family:var(--display); font-size:clamp(30px,5.4vw,58px); line-height:1.06; text-transform:uppercase;
+  }
+  .statement h2 em{ color:var(--red); font-style:normal; }
+  .statement .stripes-lg span{width:16px; height:3px;}
+
+  /* ---------- scenes (the 4 sections) ---------- */
+  .scenes-intro{ padding:70px 0 20px; text-align:center; }
+  .scenes-intro .eyebrow{ justify-content:center; width:100%; }
+  .scenes-intro h3{
+    font-family:var(--display); font-size:clamp(26px,4vw,40px); text-transform:uppercase; margin-top:14px;
+  }
+
+  .scene{
+    border-bottom:1px solid var(--line); padding:64px 0;
+    scroll-margin-top:110px;
+  }
+  .scene .grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;
+  }
+  .scene:nth-child(even) .grid{ direction:rtl; }
+  .scene:nth-child(even) .grid > *{ direction:ltr; }
+
+  .scene-visual{
+    position:relative; aspect-ratio:4/3.1; border-radius:6px; overflow:hidden;
+    background:#141210;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .scene-visual .ring{
+    width:64%; aspect-ratio:1; border-radius:50%;
+    background:repeating-radial-gradient(circle at center, transparent 0 8px, rgba(255,255,255,0.07) 8px 9px);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .scene-visual .ring::after{
+    content:''; width:26%; height:26%; border-radius:50%; background:var(--cat-color, var(--red));
+    box-shadow:0 0 0 3px rgba(246,244,239,0.85);
+  }
+  .scene-visual .yearmark{
+    position:absolute; bottom:14px; left:16px; font-family:var(--mono); color:rgba(246,244,239,0.6);
+    font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .scene-visual .catmark{
+    position:absolute; top:14px; right:16px; font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; padding:5px 10px; border-radius:999px; color:#141210; background:var(--cat-color, var(--red));
+  }
+
+  .scene-copy .eyebrow{color:var(--cat-color, var(--red-deep));}
+  .scene-copy h3{
+    font-family:var(--display); font-size:clamp(32px,5vw,56px); line-height:.98; text-transform:uppercase; margin:14px 0 18px;
+  }
+  .scene-copy .years{ color:var(--cat-color, var(--red)); }
+  .scene-copy p{ font-size:15px; line-height:1.7; color:#3a362f; max-width:52ch; margin-bottom:18px; }
+  .scene-copy .bands{
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;
+  }
+  .scene-copy .bands li{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.03em; padding:7px 12px; border-radius:999px;
+    border:1px solid var(--line); background:var(--paper);
+  }
+  .scene-copy .keydate{
+    font-family:var(--mono); font-size:12px; color:#6b665d; border-left:2px solid var(--cat-color,var(--red));
+    padding-left:12px; line-height:1.6;
+  }
+
+  /* ---------- timeline (crosses all sections) ---------- */
+  .timeline-rail{
+    position:sticky; bottom:0; z-index:400;
+    background:rgba(234,231,224,0.92); backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+  }
+  .timeline-inner{ max-width:1180px; margin:0 auto; padding:10px 32px 14px; }
+  .timeline-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .timeline-head .eyebrow{ color:#6b665d; }
+  #timelineNow{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
+  #timelineNow b{ color:var(--red-deep); }
+  .timeline-track{
+    position:relative; height:54px; overflow-x:auto; overflow-y:visible;
+    -webkit-overflow-scrolling:touch;
+  }
+  .timeline-track::-webkit-scrollbar{height:4px;}
+  .timeline-track::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+  .timeline-line{
+    position:relative; height:100%; min-width:1400px;
+  }
+  .timeline-baseline{
+    position:absolute; left:0; right:0; top:26px; height:2px; background:var(--line);
+  }
+  .timeline-progress{
+    position:absolute; left:0; top:26px; height:2px; background:var(--red); width:0%;
+    transition:width .35s ease;
+  }
+  .tl-year{
+    position:absolute; top:2px; transform:translateX(-50%);
+    font-family:var(--mono); font-size:10px; color:#8a8478;
+  }
+  .tl-dot{
+    position:absolute; top:19px; width:10px; height:10px; border-radius:50%;
+    background:var(--dot-color, var(--red)); transform:translate(-50%,0);
+    border:2px solid var(--bg); cursor:none;
+    transition:transform .15s ease;
+  }
+  .tl-dot:hover{ transform:translate(-50%,0) scale(1.6); }
+  .tl-dot .tip{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:10px;
+    padding:6px 9px; border-radius:5px; white-space:nowrap; opacity:0; pointer-events:none;
+    transition:opacity .15s ease;
+  }
+  .tl-dot:hover .tip{ opacity:1; }
+  .tl-tonearm{
+    position:absolute; top:-16px; width:2px; height:44px; background:var(--ink); transform:translateX(-50%);
+    transition:left .35s ease;
+  }
+  .tl-tonearm::before{
+    content:''; position:absolute; top:-6px; left:50%; transform:translate(-50%,0); width:12px; height:12px;
+    border-radius:50%; background:var(--ink);
+  }
+
+  /* ---------- footer ---------- */
+  footer{ background:#141210; color:#efece5; padding:70px 0 40px; margin-top:0; }
+  .footer-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:60px; flex-wrap:wrap; gap:20px; }
+  .footer-top .btn{ border-color:#efece5; color:#efece5; }
+  .footer-top .btn:hover{ background:#efece5; color:#141210; }
+  .footer-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+  .fcol .stripes{ color:var(--red); margin-bottom:14px; }
+  .fcol h4{ font-family:var(--display); font-size:clamp(24px,3vw,32px); text-transform:uppercase; margin-bottom:14px; }
+  .fcol p{ font-size:13px; line-height:1.7; color:rgba(239,236,229,0.6); max-width:32ch; }
+  .footer-bottom{
+    margin-top:60px; padding-top:24px; border-top:1px solid rgba(239,236,229,0.14);
+    display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px;
+    color:rgba(239,236,229,0.5); flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- language visibility ---------- */
+  [data-en],[data-es]{}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+    .statement .grid{grid-template-columns:1fr; gap:16px;}
+    .scene .grid, .scene:nth-child(even) .grid{ grid-template-columns:1fr; direction:ltr; }
+    .footer-cols{ grid-template-columns:1fr; }
+    .hero-panel{ min-height:520px; padding:26px 22px 30px; }
+  }
+  @media (max-width:560px){
+    .wrap, header nav, .hero, .timeline-inner{ padding-left:18px; padding-right:18px; }
+    .hero-title{ font-size:clamp(46px,17vw,80px); }
+    .hero-bottom{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="vinylCursor"><div class="disc"></div><div class="label"></div><div class="tonearm"></div></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="mark"><span></span><span></span><span></span></span>ALT.90</div>
+    <ul class="navlinks">
+      <li><a href="#index">[Index]</a></li>
+      <li><a href="#scenes">[Scenes]</a></li>
+      <li><a href="#timeline-rail">[Timeline]</a></li>
+      <li><a href="#contact">[Contact]</a></li>
+    </ul>
+    <div class="navright">
+      <button id="langToggle" data-en="EN <b>/</b> ES" data-es="ES <b>/</b> EN">EN <b>/</b> ES</button>
+      <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="index">
+  <div class="hero-panel">
+    <div class="hero-grooves"></div>
+    <div class="hero-top">
+      <span class="eyebrow" style="color:rgba(239,236,229,.65)"><span class="stripes"><span></span><span></span><span></span></span>
+        <span data-en="1990 — 1999" data-es="1990 — 1999">1990 — 1999</span>
+      </span>
+      <span class="eyebrow" style="color:rgba(239,236,229,.65)" data-en="[FOUR SCENES, ONE DECADE]" data-es="[CUATRO ESCENAS, UNA DÉCADA]">[FOUR SCENES, ONE DECADE]</span>
+    </div>
+    <h1 class="hero-title"><span class="out">ALT.</span>90s</h1>
+    <p class="hero-sub" data-en="Grunge, Britpop, American indie and Spanish-language alternative rock — four scenes that rewired guitar music in the same ten years, told side by side."
+       data-es="Grunge, Britpop, indie estadounidense y rock alternativo en español — cuatro escenas que reinventaron el rock en la misma década, contadas una junto a la otra.">
+      Grunge, Britpop, American indie and Spanish-language alternative rock — four scenes that rewired guitar music in the same ten years, told side by side.
+    </p>
+    <div class="hero-bottom">
+      <div class="hero-stat">
+        <div class="num">22</div>
+        <div class="lbl" data-en="Landmark records" data-es="Discos fundamentales">Landmark records</div>
+      </div>
+      <a class="btn solid" href="#timeline-rail" data-en="Scrub the timeline" data-es="Recorre la línea de tiempo">Scrub the timeline</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="tags">
+      <span data-en="[Seattle]" data-es="[Seattle]">[Seattle]</span>
+      <span data-en="[London]" data-es="[Londres]">[London]</span>
+      <span data-en="[U.S. college radio]" data-es="[Radio universitaria EE.UU.]">[U.S. college radio]</span>
+      <span data-en="[Latin America / Spain]" data-es="[Latinoamérica / España]">[Latin America / Spain]</span>
+    </div>
+    <a class="btn" href="#scenes" data-en="See the four scenes" data-es="Ver las cuatro escenas">See the four scenes</a>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap grid">
+    <span class="eyebrow" data-en="[ABOUT THIS PAGE]" data-es="[SOBRE ESTA PÁGINA]">[ABOUT THIS PAGE]</span>
+    <h2>
+      <span data-en="#ONE_DECADE," data-es="#UNA_DÉCADA,">#ONE_DECADE,</span>
+      <em data-en="FOUR SCENES," data-es="CUATRO ESCENAS,">FOUR SCENES,</em><br>
+      <span data-en="TOLD" data-es="CONTADAS">TOLD</span>
+      <span data-en="ACROSS TWO" data-es="EN DOS">ACROSS TWO</span><br>
+      <span data-en="LANGUAGES" data-es="IDIOMAS">LANGUAGES</span>
+    </h2>
+  </div>
+</section>
+
+<section class="scenes-intro" id="scenes">
+  <div class="wrap">
+    <span class="eyebrow" data-en="[HOW TO READ THIS]" data-es="[CÓMO LEER ESTO]">[HOW TO READ THIS]</span>
+    <h3 data-en="Scroll through the scenes — the rail at the bottom follows along" data-es="Recorre las escenas — el riel inferior te sigue el paso">
+      Scroll through the scenes — the rail at the bottom follows along
+    </h3>
+  </div>
+</section>
+
+<!-- SCENE 1 — GRUNGE -->
+<section class="scene" id="scene-grunge" data-category="grunge" style="--cat-color:var(--grunge)">
+  <div class="wrap grid">
+    <div class="scene-visual">
+      <span class="catmark" data-en="Seattle" data-es="Seattle">Seattle</span>
+      <div class="ring"></div>
+      <span class="yearmark">1991 – 1994</span>
+    </div>
+    <div class="scene-copy">
+      <span class="eyebrow" data-en="[SCENE 01 / GRUNGE]" data-es="[ESCENA 01 / GRUNGE]">[SCENE 01 / GRUNGE]</span>
+      <h3>GRUNGE<br><span class="years">1991–1994</span></h3>
+      <p data-en="Thick guitars, cheap flannel and no interest in the arena-rock rulebook. Seattle's underground broke into the mainstream almost by accident and dragged the entire industry with it."
+         data-es="Guitarras espesas, franela barata y ningún interés en las reglas del rock de estadios. El underground de Seattle irrumpió en el mainstream casi por accidente y arrastró a toda la industria con él.">
+        Thick guitars, cheap flannel and no interest in the arena-rock rulebook. Seattle's underground broke into the mainstream almost by accident and dragged the entire industry with it.
+      </p>
+      <ul class="bands">
+        <li>Nirvana</li><li>Pearl Jam</li><li>Soundgarden</li><li>Alice in Chains</li><li>Mudhoney</li>
+      </ul>
+      <div class="keydate" data-en="Sept 24, 1991 — Nirvana's 'Nevermind' is released; by January 1992 it's No.1, changing what major labels sign." data-es="24 sep. 1991 — se publica 'Nevermind' de Nirvana; en enero de 1992 llega al No.1 y cambia lo que las discográficas buscan firmar.">
+        Sept 24, 1991 — Nirvana's 'Nevermind' is released; by January 1992 it's No.1, changing what major labels sign.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 2 — BRITPOP -->
+<section class="scene" id="scene-britpop" data-category="britpop" style="--cat-color:var(--britpop)">
+  <div class="wrap grid">
+    <div class="scene-visual">
+      <span class="catmark" data-en="London" data-es="Londres">London</span>
+      <div class="ring"></div>
+      <span class="yearmark">1993 – 1997</span>
+    </div>
+    <div class="scene-copy">
+      <span class="eyebrow" data-en="[SCENE 02 / BRITPOP]" data-es="[ESCENA 02 / BRITPOP]">[SCENE 02 / BRITPOP]</span>
+      <h3>BRITPOP<br><span class="years">1993–1997</span></h3>
+      <p data-en="A very British answer to grunge: music-hall melodies, working-class swagger and a tabloid rivalry loud enough to make the evening news."
+         data-es="Una respuesta muy británica al grunge: melodías de music-hall, arrogancia de clase obrera y una rivalidad de tabloides lo bastante ruidosa como para salir en los noticieros.">
+        A very British answer to grunge: music-hall melodies, working-class swagger and a tabloid rivalry loud enough to make the evening news.
+      </p>
+      <ul class="bands">
+        <li>Blur</li><li>Oasis</li><li>Pulp</li><li>Suede</li><li>Elastica</li>
+      </ul>
+      <div class="keydate" data-en="Aug 14, 1995 — 'The Battle of Britpop': Blur's 'Country House' and Oasis' 'Roll With It' release the same day; Blur wins the week." data-es="14 ago. 1995 — 'La Batalla del Britpop': 'Country House' de Blur y 'Roll With It' de Oasis salen el mismo día; Blur gana esa semana.">
+        Aug 14, 1995 — 'The Battle of Britpop': Blur's 'Country House' and Oasis' 'Roll With It' release the same day; Blur wins the week.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 3 — US INDIE -->
+<section class="scene" id="scene-indie" data-category="indie" style="--cat-color:var(--indie)">
+  <div class="wrap grid">
+    <div class="scene-visual">
+      <span class="catmark" data-en="College radio" data-es="Radio universitaria">College radio</span>
+      <div class="ring"></div>
+      <span class="yearmark">1991 – 1997</span>
+    </div>
+    <div class="scene-copy">
+      <span class="eyebrow" data-en="[SCENE 03 / U.S. ALT & INDIE]" data-es="[ESCENA 03 / ALT-INDIE DE EE.UU.]">[SCENE 03 / U.S. ALT & INDIE]</span>
+      <h3>ALT & INDIE<br><span class="years">1991–1997</span></h3>
+      <p data-en="Not grunge, not Britpop — a wider American and college-radio underground that ranged from arena-scale alt-rock to lo-fi bedroom tapes, all lumped under one loose banner."
+         data-es="Ni grunge ni Britpop — un underground estadounidense y universitario más amplio, que iba del alt-rock de estadios a cintas lo-fi grabadas en un cuarto, todo bajo una etiqueta muy flexible.">
+        Not grunge, not Britpop — a wider American and college-radio underground that ranged from arena-scale alt-rock to lo-fi bedroom tapes, all lumped under one loose banner.
+      </p>
+      <ul class="bands">
+        <li>R.E.M.</li><li>Smashing Pumpkins</li><li>Weezer</li><li>Pavement</li><li>Sonic Youth</li>
+      </ul>
+      <div class="keydate" data-en="May 1994 — Weezer's 'Blue Album' turns bedroom irony into a Top 40 sound; Pavement's 'Crooked Rain' follows a few months later." data-es="Mayo 1994 — el 'Blue Album' de Weezer convierte la ironía casera en sonido de Top 40; meses después llega 'Crooked Rain' de Pavement.">
+        May 1994 — Weezer's 'Blue Album' turns bedroom irony into a Top 40 sound; Pavement's 'Crooked Rain' follows a few months later.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 4 — ROCK EN ESPAÑOL -->
+<section class="scene" id="scene-es" data-category="es" style="--cat-color:var(--es)">
+  <div class="wrap grid">
+    <div class="scene-visual">
+      <span class="catmark" data-en="Latin America / Spain" data-es="Latinoamérica / España">Latin America / Spain</span>
+      <div class="ring"></div>
+      <span class="yearmark">1990 – 1999</span>
+    </div>
+    <div class="scene-copy">
+      <span class="eyebrow" data-en="[SCENE 04 / ROCK EN ESPAÑOL]" data-es="[ESCENA 04 / ROCK EN ESPAÑOL]">[SCENE 04 / ROCK EN ESPAÑOL]</span>
+      <h3>ROCK EN<br>ESPAÑOL<br><span class="years">1990–1999</span></h3>
+      <p data-en="While Seattle and London filled magazine covers, Argentina, Mexico and Spain built their own alternative circuit — arena-sized in Latin America, largely invisible in the U.S. press."
+         data-es="Mientras Seattle y Londres llenaban portadas, Argentina, México y España construyeron su propio circuito alternativo — masivo en Latinoamérica, casi invisible en la prensa de EE.UU.">
+        While Seattle and London filled magazine covers, Argentina, Mexico and Spain built their own alternative circuit — arena-sized in Latin America, largely invisible in the U.S. press.
+      </p>
+      <ul class="bands">
+        <li>Soda Stereo</li><li>Héroes del Silencio</li><li>Café Tacvba</li><li>Molotov</li><li>Fobia</li>
+      </ul>
+      <div class="keydate" data-en="1995 — Soda Stereo's 'Sueño Stereo' closes their run before the band splits in 1997, four years before their historic 2007 reunion tour." data-es="1995 — 'Sueño Stereo' de Soda Stereo cierra su etapa antes de la separación en 1997, cuatro años antes de la histórica gira de reunión de 2007.">
+        1995 — Soda Stereo's 'Sueño Stereo' closes their run before the band splits in 1997, four years before their historic 2007 reunion tour.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE THAT CROSSES ALL SECTIONS -->
+<div class="timeline-rail" id="timeline-rail">
+  <div class="timeline-inner wrap">
+    <div class="timeline-head">
+      <span class="eyebrow" data-en="[SHARED TIMELINE / DRAG OR CLICK A DOT]" data-es="[LÍNEA DE TIEMPO COMPARTIDA / ARRASTRA O HAZ CLIC]">[SHARED TIMELINE / DRAG OR CLICK A DOT]</span>
+      <span id="timelineNow" data-en-prefix="Now viewing: " data-es-prefix="Ahora viendo: "><b id="timelineNowLabel">Grunge</b></span>
+    </div>
+    <div class="timeline-track" id="timelineTrack">
+      <div class="timeline-line" id="timelineLine">
+        <div class="timeline-baseline"></div>
+        <div class="timeline-progress" id="timelineProgress"></div>
+        <div class="tl-tonearm" id="tlTonearm" style="left:0%"></div>
+        <!-- year ticks + event dots injected by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="btn" href="#index" data-en="Back to index" data-es="Volver al índice">Back to index</a>
+      <div class="logo" style="color:#efece5;"><span class="mark"><span></span><span></span><span></span></span>ALT.90</div>
+      <a class="btn" href="#timeline-rail" data-en="Open the timeline" data-es="Abrir la línea de tiempo">Open the timeline</a>
+    </div>
+    <div class="footer-cols">
+      <div class="fcol">
+        <div class="stripes"><span></span><span></span><span></span></div>
+        <h4 data-en="Listen" data-es="Escuchar">Listen</h4>
+        <p data-en="Start with 'Nevermind', 'Parklife', the Blue Album and 'Sueño Stereo' — one record per scene, same decade." data-es="Empieza con 'Nevermind', 'Parklife', el Blue Album y 'Sueño Stereo' — un disco por escena, la misma década.">Start with 'Nevermind', 'Parklife', the Blue Album and 'Sueño Stereo' — one record per scene, same decade.</p>
+      </div>
+      <div class="fcol">
+        <div class="stripes"><span></span><span></span><span></span></div>
+        <h4 data-en="Compare" data-es="Comparar">Compare</h4>
+        <p data-en="Four scenes, one shared rail at the bottom of this page — scroll and watch the tonearm move." data-es="Cuatro escenas, un mismo riel al final de esta página — desplázate y observa el brazo moverse.">Four scenes, one shared rail at the bottom of this page — scroll and watch the tonearm move.</p>
+      </div>
+      <div class="fcol">
+        <div class="stripes"><span></span><span></span><span></span></div>
+        <h4 data-en="Read" data-es="Leer">Read</h4>
+        <p data-en="Every scene lists its key bands and one date that marks a turning point for that sound." data-es="Cada escena lista sus bandas clave y una fecha que marca un punto de inflexión para ese sonido.">Every scene lists its key bands and one date that marks a turning point for that sound.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en="ALT.90 — an unofficial timeline, built for fans" data-es="ALT.90 — una línea de tiempo no oficial, hecha por y para fans">ALT.90 — an unofficial timeline, built for fans</span>
+      <span data-en="[SCROLL TO JUMP DECADE]" data-es="[DESPLÁZATE PARA SALTAR DE DÉCADA]">[SCROLL TO JUMP DECADE]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------------- language toggle ---------------- */
+  var currentLang = 'en';
+  var langBtn = document.getElementById('langToggle');
+  var nowLbl = document.getElementById('timelineNowLabel');
+  var nowWrap = document.getElementById('timelineNow');
+
+  function applyLang(lang){
+    currentLang = lang;
+    document.getElementById('htmlRoot').setAttribute('lang', lang);
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var val = el.getAttribute('data-' + lang);
+      if(val !== null){ el.innerHTML = val; }
+    });
+    var prefix = nowWrap.getAttribute('data-' + lang + '-prefix');
+    if(prefix !== null){
+      // rebuild prefix + existing bold label
+      nowWrap.childNodes[0].textContent = prefix;
+    }
+    langBtn.innerHTML = langBtn.getAttribute('data-' + (lang === 'en' ? 'es' : 'en'));
+  }
+  langBtn.addEventListener('click', function(){
+    applyLang(currentLang === 'en' ? 'es' : 'en');
+  });
+  // initialize prefix text node structure (label wrapped in <b>, prefix as leading text)
+  nowWrap.insertBefore(document.createTextNode('Now viewing: '), nowLbl);
+
+  /* ---------------- timeline data ---------------- */
+  var events = [
+    {year:1990, m:'Sep', title:'Soda Stereo — "Canción Animal"', cat:'es', target:'scene-es'},
+    {year:1991, m:'Mar', title:'R.E.M. — "Out of Time"', cat:'indie', target:'scene-indie'},
+    {year:1991, m:'Aug', title:'Pearl Jam — "Ten"', cat:'grunge', target:'scene-grunge'},
+    {year:1991, m:'Sep', title:'Nirvana — "Nevermind"', cat:'grunge', target:'scene-grunge'},
+    {year:1992, m:'Jun', title:'Soda Stereo — "Dynamo"', cat:'es', target:'scene-es'},
+    {year:1992, m:'Sep', title:'Alice in Chains — "Dirt"', cat:'grunge', target:'scene-grunge'},
+    {year:1993, m:'Mar', title:'Suede — debut LP', cat:'britpop', target:'scene-britpop'},
+    {year:1993, m:'Jul', title:'Smashing Pumpkins — "Siamese Dream"', cat:'indie', target:'scene-indie'},
+    {year:1993, m:'Sep', title:'Héroes del Silencio — "El Espíritu del Vino"', cat:'es', target:'scene-es'},
+    {year:1994, m:'Mar', title:'Blur — "Parklife"', cat:'britpop', target:'scene-britpop'},
+    {year:1994, m:'Apr', title:'Kurt Cobain dies', cat:'grunge', target:'scene-grunge'},
+    {year:1994, m:'May', title:'Weezer — Blue Album', cat:'indie', target:'scene-indie'},
+    {year:1994, m:'Aug', title:'Oasis — "Definitely Maybe"', cat:'britpop', target:'scene-britpop'},
+    {year:1994, m:'Oct', title:'Café Tacvba — "Re"', cat:'es', target:'scene-es'},
+    {year:1994, m:'Nov', title:'Soundgarden — "Superunknown" tour', cat:'grunge', target:'scene-grunge'},
+    {year:1995, m:'Aug', title:'"Battle of Britpop" chart week', cat:'britpop', target:'scene-britpop'},
+    {year:1995, m:'Oct', title:'Oasis — "Morning Glory"', cat:'britpop', target:'scene-britpop'},
+    {year:1995, m:'Oct', title:'Pulp — "Different Class"', cat:'britpop', target:'scene-britpop'},
+    {year:1995, m:'Nov', title:'Soda Stereo — "Sueño Stereo"', cat:'es', target:'scene-es'},
+    {year:1996, m:'Feb', title:'Smashing Pumpkins — "Mellon Collie" tour', cat:'indie', target:'scene-indie'},
+    {year:1997, m:'Jun', title:'Molotov — "¿Dónde Jugarán las Niñas?"', cat:'es', target:'scene-es'},
+    {year:1997, m:'Jul', title:'Radiohead — "OK Computer"', cat:'indie', target:'scene-indie'},
+    {year:1999, m:'Aug', title:'Soda Stereo announce farewell tour', cat:'es', target:'scene-es'}
+  ];
+
+  var yearMin = 1990, yearMax = 1999;
+  var catColor = { grunge:'var(--grunge)', britpop:'var(--britpop)', indie:'var(--indie)', es:'var(--es)' };
+  var catLabelEn = { grunge:'Grunge', britpop:'Britpop', indie:'Alt & Indie', es:'Rock en Español' };
+  var catLabelEs = { grunge:'Grunge', britpop:'Britpop', indie:'Alt e Indie', es:'Rock en Español' };
+
+  var line = document.getElementById('timelineLine');
+  var trackWidth = 1400; // matches min-width of .timeline-line
+
+  function pctForYear(y){ return ((y - yearMin) / (yearMax - yearMin)) * 100; }
+
+  // year ticks
+  for(var y = yearMin; y <= yearMax; y++){
+    var t = document.createElement('div');
+    t.className = 'tl-year';
+    t.style.left = pctForYear(y) + '%';
+    t.textContent = "'" + String(y).slice(2);
+    line.appendChild(t);
+  }
+
+  // event dots
+  events.forEach(function(ev){
+    var dot = document.createElement('div');
+    dot.className = 'tl-dot';
+    dot.style.left = pctForYear(ev.year + (ev.m ? monthFrac(ev.m) : 0)) + '%';
+    dot.style.setProperty('--dot-color', catColor[ev.cat]);
+    var tip = document.createElement('div');
+    tip.className = 'tip';
+    tip.textContent = ev.m + ' ' + ev.year + ' — ' + ev.title;
+    dot.appendChild(tip);
+    dot.addEventListener('click', function(){
+      var target = document.getElementById(ev.target);
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'center'}); }
+    });
+    line.appendChild(dot);
+  });
+
+  function monthFrac(m){
+    var months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+    return (months[m] || 0) / 12;
+  }
+
+  /* ---------------- scroll sync: progress bar + tonearm + active label ---------------- */
+  var progress = document.getElementById('timelineProgress');
+  var tonearm = document.getElementById('tlTonearm');
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+
+  function setActiveCategory(cat, year){
+    var pct = pctForYear(year);
+    progress.style.width = pct + '%';
+    tonearm.style.left = pct + '%';
+    nowLbl.textContent = (currentLang === 'en' ? catLabelEn[cat] : catLabelEs[cat]) || cat;
+    nowLbl.style.color = 'var(--' + cat + ')';
+  }
+
+  var sceneYearMid = { grunge:1992.5, britpop:1995, indie:1994.5, es:1994.5 };
+
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var cat = entry.target.getAttribute('data-category');
+          setActiveCategory(cat, sceneYearMid[cat] || yearMin);
+        }
+      });
+    }, { threshold:0.45 });
+    scenes.forEach(function(s){ obs.observe(s); });
+  }
+  // initialize
+  setActiveCategory('grunge', sceneYearMid.grunge);
+
+  /* ---------------- vinyl cursor ---------------- */
+  var isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  var cursor = document.getElementById('vinylCursor');
+  if(!isFinePointer){
+    document.body.classList.add('no-fine-pointer');
+  } else {
+    var cx = window.innerWidth/2, cy = window.innerHeight/2;
+    var tx = cx, ty = cy;
+    document.addEventListener('mousemove', function(e){
+      tx = e.clientX; ty = e.clientY;
+    });
+    function raf(){
+      cx += (tx - cx) * 0.35;
+      cy += (ty - cy) * 0.35;
+      cursor.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    var hoverables = 'a, button, .tl-dot, .btn, [role="button"]';
+    document.addEventListener('mouseover', function(e){
+      if(e.target.closest && e.target.closest(hoverables)){ cursor.classList.add('hovering'); }
+    });
+    document.addEventListener('mouseout', function(e){
+      if(e.target.closest && e.target.closest(hoverables)){ cursor.classList.remove('hovering'); }
+    });
+  }
+
+  /* ---------------- mobile burger (scrolls to nav links list, simple toggle) ---------------- */
+  var burger = document.querySelector('.burger');
+  var navlinks = document.querySelector('.navlinks');
+  burger.addEventListener('click', function(){
+    var isOpen = navlinks.style.display === 'flex';
+    navlinks.style.cssText = isOpen ? '' : 'display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--paper); padding:20px 32px; gap:18px; border-bottom:1px solid var(--line);';
+  });
+})();
+</script>
+</body>
+</html>
